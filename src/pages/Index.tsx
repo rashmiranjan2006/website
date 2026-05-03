@@ -1,0 +1,197 @@
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Shield, Award, Clock, Users, Calculator, Phone, MessageCircle, Star, ChevronRight, Heart, GraduationCap, Landmark } from "lucide-react";
+import heroAgent from "@/assets/hero-agent-new.jpg";
+import { plans } from "@/data/plans";
+import { testimonials } from "@/data/testimonials";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i: number) => ({ opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.5 } }),
+};
+
+const quickPlans = plans.slice(0, 4);
+const featuredTestimonials = testimonials.slice(0, 3);
+
+const calculators = [
+  { icon: Calculator, label: "Premium Calculator", desc: "Find out your monthly premium" },
+  { icon: Heart, label: "Human Life Value", desc: "Know how much cover you need" },
+  { icon: GraduationCap, label: "Child Education", desc: "Plan your child's future" },
+  { icon: Landmark, label: "Retirement Planning", desc: "Secure your golden years" },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      {/* Hero */}
+      <section className="relative navy-gradient text-primary-foreground overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/70" />
+        <div className="container-narrow relative z-10 section-padding">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <motion.div initial="hidden" animate="visible" className="space-y-6">
+              <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2 text-gold text-sm font-semibold">
+                <Shield className="w-4 h-4" /> LIC Certified Agent
+              </motion.div>
+              <motion.h1 variants={fadeUp} custom={1} className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight">
+                Secure Your Family's <span className="text-gold">Future</span> Today
+              </motion.h1>
+              <motion.p variants={fadeUp} custom={2} className="text-lg opacity-90 max-w-lg">
+                15+ years of trusted service helping families choose the right LIC insurance plans. Get expert guidance for life insurance, child plans, and retirement.
+              </motion.p>
+              <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-3">
+                <a href="tel:+919776770674" className="btn-gold flex items-center gap-2">
+                  <Phone className="w-4 h-4" /> Call Now
+                </a>
+                <a href="https://wa.me/919776770674" className="btn-whatsapp flex items-center gap-2" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="w-4 h-4" /> WhatsApp
+                </a>
+                <Link to="/contact" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
+                  Get Quote
+                </Link>
+              </motion.div>
+              <motion.div variants={fadeUp} custom={4} className="flex gap-6 pt-2">
+                {[
+                  { icon: Award, text: "MDRT Qualifier" },
+                  { icon: Clock, text: "15+ Years" },
+                  { icon: Users, text: "5000+ Clients" },
+                ].map((b) => (
+                  <div key={b.text} className="flex items-center gap-2 text-sm opacity-80">
+                    <b.icon className="w-4 h-4 text-gold" />
+                    <span>{b.text}</span>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+              className="hidden md:block"
+            >
+              <img
+                src={heroAgent}
+                alt="LIC Insurance Agent"
+                className="rounded-2xl shadow-2xl w-full max-w-md mx-auto object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Plans */}
+      <section className="section-padding bg-background">
+        <div className="container-narrow">
+          <div className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">Popular Insurance Plans</h2>
+            <p className="text-muted-foreground mt-2 max-w-xl mx-auto">Choose the right plan for your family's needs and secure their future.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {quickPlans.map((plan, i) => (
+              <motion.div
+                key={plan.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                custom={i}
+              >
+                <Link
+                  to={`/plans?category=${encodeURIComponent(plan.category)}`}
+                  className="glass-card p-6 block hover:shadow-xl transition-shadow group h-full"
+                >
+                  <span className="text-xs font-semibold text-gold uppercase tracking-wider">{plan.category}</span>
+                  <h3 className="font-display text-lg font-bold mt-2 text-foreground group-hover:text-primary transition-colors">{plan.name}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{plan.tagline}</p>
+                  <span className="mt-4 inline-flex items-center text-sm font-medium text-primary group-hover:gap-2 transition-all gap-1">
+                    Learn More <ChevronRight className="w-4 h-4" />
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link to="/plans" className="btn-navy inline-flex items-center gap-2">
+              View All Plans <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Calculators */}
+      <section className="section-padding bg-sky">
+        <div className="container-narrow">
+          <div className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">Insurance Calculators</h2>
+            <p className="text-muted-foreground mt-2">Quick tools to help you plan better</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {calculators.map((c, i) => (
+              <motion.div key={c.label} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={i}>
+                <Link to="/calculators" className="glass-card p-6 text-center block hover:shadow-xl transition-shadow group">
+                  <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
+                    <c.icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <h3 className="font-semibold text-foreground">{c.label}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{c.desc}</p>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section-padding bg-background">
+        <div className="container-narrow">
+          <div className="text-center mb-10">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">What Our Clients Say</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {featuredTestimonials.map((t, i) => (
+              <motion.div
+                key={t.id}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                custom={i}
+                className="glass-card p-6"
+              >
+                <div className="flex gap-0.5 mb-3">
+                  {Array.from({ length: t.rating }).map((_, j) => (
+                    <Star key={j} className="w-4 h-4 fill-gold text-gold" />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">"{t.text}"</p>
+                <div className="mt-4 pt-4 border-t border-border">
+                  <p className="font-semibold text-foreground text-sm">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.location} • {t.plan}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link to="/testimonials" className="text-primary font-medium hover:underline inline-flex items-center gap-1">
+              Read All Reviews <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="navy-gradient text-primary-foreground section-padding">
+        <div className="container-narrow text-center">
+          <h2 className="font-display text-3xl md:text-4xl font-bold">Ready to Secure Your Future?</h2>
+          <p className="mt-3 opacity-90 max-w-lg mx-auto">Get a free consultation and find the perfect insurance plan for your family's needs.</p>
+          <div className="flex flex-wrap justify-center gap-4 mt-8">
+            <Link to="/contact" className="btn-gold">Get Free Consultation</Link>
+            <a href="tel:+919776770674" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
+              Call: +91 97767 70674
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
