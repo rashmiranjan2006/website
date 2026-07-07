@@ -253,7 +253,7 @@ export default function CalculatorsPage() {
       <SEO 
         title="Insurance & Financial Calculators | Premium, HLV, Child, Retirement"
         description="Calculate your LIC Premium, Human Life Value (HLV), Child Education Corpus, and Retirement Planning needs with our advanced financial calculators."
-        url="https://yourwebsite.com/calculators"
+        url="https://srikantalic.in/calculators"
         schema={{
           "@context": "https://schema.org",
           "@type": "WebPage",

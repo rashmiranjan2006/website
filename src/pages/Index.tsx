@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, Award, Clock, Users, Calculator, Phone, MessageCircle, Star, ChevronRight, Heart, GraduationCap, Landmark } from "lucide-react";
+import { Shield, Award, Clock, Users, Calculator, Phone, MessageCircle, Star, ChevronRight, Heart, GraduationCap, Landmark, PlayCircle } from "lucide-react";
 import heroAgent from "@/assets/hero-agent-new.jpg";
 import { plans } from "@/data/plans";
 import { testimonials } from "@/data/testimonials";
@@ -61,7 +61,7 @@ export default function HomePage() {
                 Helping Individuals and Families Build Financial Security through LIC Plans, Health Insurance, Retirement Planning, Child Education Planning, Wealth Management, and Long-Term Financial Solutions for over 26 Years.
               </motion.p>
               <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-3">
-                <Link to="/contact" className="btn-gold flex items-center gap-2">
+                <Link to="/consultation" className="btn-gold flex items-center gap-2">
                   Get Free Financial Consultation
                 </Link>
                 <Link to="/plans" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
@@ -198,6 +198,51 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Videos Section */}
+      <section className="section-padding bg-sky">
+        <div className="container-narrow">
+          <div className="flex flex-col items-center justify-center text-center mb-10">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
+              <PlayCircle className="w-8 h-8 text-primary" />
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">Videos & Presentations</h2>
+            <p className="mt-4 text-muted-foreground text-lg">Insights on financial security and insurance planning.</p>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-8">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="rounded-2xl overflow-hidden shadow-md bg-black relative group flex justify-center items-center"
+            >
+              <video 
+                src="/WhatsApp%20Video%202026-07-07%20at%201.40.02%20PM.mp4" 
+                controls 
+                preload="none"
+                className="w-full aspect-video object-contain"
+                poster="/logo.jpg"
+              ></video>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "100px" }}
+              className="rounded-2xl overflow-hidden shadow-md bg-black relative group flex justify-center items-center"
+            >
+              <video 
+                src="/WhatsApp%20Video%202026-07-07%20at%201.41.05%20PM.mp4" 
+                controls 
+                preload="none"
+                className="w-full aspect-video object-contain"
+                poster="/logo.jpg"
+              ></video>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ */}
       <FAQ />
 
@@ -207,7 +252,7 @@ export default function HomePage() {
           <h2 className="font-display text-3xl md:text-4xl font-bold">Ready to Secure Your Future?</h2>
           <p className="mt-3 opacity-90 max-w-lg mx-auto">Get a free consultation and find the perfect insurance plan for your family's needs.</p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">
-            <Link to="/contact" className="btn-gold">Get Free Financial Consultation</Link>
+            <Link to="/consultation" className="btn-gold">Get Free Financial Consultation</Link>
             <a href="tel:+919776770674" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
               Call: +91 97767 70674
             </a>

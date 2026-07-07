@@ -22,7 +22,7 @@ export default function ContactPage() {
 
     setTimeout(() => {
       setLoading(false);
-      window.open(encodedUrl, "_blank");
+      window.location.href = encodedUrl;
       toast.success("Redirecting to WhatsApp...");
       setForm({ name: "", phone: "", email: "", service: "Life Insurance", message: "" });
     }, 500);

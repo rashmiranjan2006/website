@@ -18,11 +18,11 @@ export default function Breadcrumbs() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://yourwebsite.com/"
+        "item": "https://srikantalic.in/"
       }
     ];
 
-    let currentUrl = "https://yourwebsite.com";
+    let currentUrl = "https://srikantalic.in";
     pathnames.forEach((name, index) => {
       currentUrl += `/${name}`;
       itemListElement.push({

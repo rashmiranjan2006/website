@@ -45,7 +45,7 @@ export default function ResourcesPage() {
       <SEO 
         title="Resources & Videos | LIC Insurance Tips | Berhampur"
         description="Watch informative videos and read articles on Life Insurance, Tax Savings, and Child Education Planning by SRIKANTA KUMAR SAHU."
-        url="https://yourwebsite.com/blog"
+        url="https://srikantalic.in/blog"
         schema={[
           {
             "@context": "https://schema.org",
@@ -59,9 +59,9 @@ export default function ResourcesPage() {
             "@type": "VideoObject",
             "name": "Financial Planning Presentation",
             "description": "Insights on financial security and insurance planning.",
-            "thumbnailUrl": "https://yourwebsite.com/logo.jpg",
+            "thumbnailUrl": "https://srikantalic.in/logo.jpg",
             "uploadDate": "2026-07-07",
-            "contentUrl": "https://yourwebsite.com/WhatsApp%20Video%202026-07-07%20at%201.40.02%20PM.mp4"
+            "contentUrl": "https://srikantalic.in/WhatsApp%20Video%202026-07-07%20at%201.40.02%20PM.mp4"
           }
         ]}
       />
@@ -125,7 +125,7 @@ export default function ResourcesPage() {
                 src="/WhatsApp%20Video%202026-07-07%20at%201.40.02%20PM.mp4" 
                 controls 
                 preload="none"
-                className="w-full aspect-video object-cover"
+                className="w-full aspect-video object-contain"
                 poster="/logo.jpg"
               ></video>
             </motion.div>
@@ -140,7 +140,7 @@ export default function ResourcesPage() {
                 src="/WhatsApp%20Video%202026-07-07%20at%201.41.05%20PM.mp4" 
                 controls 
                 preload="none"
-                className="w-full aspect-video object-cover"
+                className="w-full aspect-video object-contain"
                 poster="/logo.jpg"
               ></video>
             </motion.div>
