@@ -4,94 +4,140 @@ export interface InsurancePlan {
   name: string;
   tagline: string;
   description: string;
-  whoShouldBuy: string;
-  benefits: string[];
-  minAge: number;
-  maxAge: number;
-  premiumRange: string;
+  eligibility: string;
+  minAge: string;
+  maxAge: string;
+  policyTerm: string;
+  premiumPayingTerm: string;
+  deathBenefit: string;
+  maturityBenefit: string;
+  taxBenefit: string;
+  loanFacility: string;
+  riders: string[];
+  idealFor: string;
+  highlights: string[];
 }
 
 export const planCategories = [
-  "Term Insurance",
-  "Life Insurance",
-  "Child Plans",
-  "Pension / Retirement",
-  "Money Back Plans",
-  "ULIP Plans",
-  "Riders",
+  "Whole Life Plans",
+  "Endowment Plans",
+  "Child/Family Protection",
+  "Guaranteed Returns"
 ];
 
 export const plans: InsurancePlan[] = [
   {
     id: "1",
-    category: "Term Insurance",
-    name: "LIC Tech Term",
-    tagline: "Pure protection at affordable cost",
-    description: "A non-participating, online term assurance plan which provides financial protection to the family in case of unfortunate death of the life assured.",
-    whoShouldBuy: "Anyone who wants affordable, high-value life cover for their family's financial security.",
-    benefits: ["High sum assured at low premium", "Death benefit as lump sum or monthly income", "Tax benefits under Section 80C", "Available online – easy process"],
-    minAge: 18,
-    maxAge: 65,
-    premiumRange: "₹500 – ₹2,000/month",
+    category: "Whole Life Plans",
+    name: "LIC Jeevan Utsav",
+    tagline: "Lifelong Guaranteed Returns of 10%",
+    description: "A non-linked, non-participating, individual, savings, whole life insurance plan providing a guaranteed lifetime income of 10% of the sum assured.",
+    eligibility: "Individuals seeking lifelong guaranteed income.",
+    minAge: "90 Days",
+    maxAge: "65 Years",
+    policyTerm: "Whole Life (100 Years)",
+    premiumPayingTerm: "5 to 16 Years",
+    deathBenefit: "Sum Assured on Death + Accrued Guaranteed Additions.",
+    maturityBenefit: "10% of Basic Sum Assured paid annually for life after the premium paying term.",
+    taxBenefit: "Tax deduction under Section 80C and tax-free returns under Section 10(10D).",
+    loanFacility: "Available after paying premiums for 2 full years.",
+    riders: ["Accidental Death & Disability", "Term Assurance Rider", "Critical Illness"],
+    idealFor: "Retirement planning and securing a secondary lifelong income stream.",
+    highlights: ["10% Guaranteed Lifetime Income", "Limited Premium Payment", "High Sum Assured Rebates"]
   },
   {
     id: "2",
-    category: "Life Insurance",
-    name: "LIC Jeevan Anand",
-    tagline: "Life cover + savings combined",
-    description: "An endowment plan that provides financial protection during the policy term and a lump sum at maturity, with continued life cover after maturity.",
-    whoShouldBuy: "Individuals seeking both savings and life protection with guaranteed returns.",
-    benefits: ["Maturity benefit + bonus", "Life cover continues after maturity", "Loan facility available", "Tax benefits under 80C & 10(10D)"],
-    minAge: 18,
-    maxAge: 50,
-    premiumRange: "₹2,000 – ₹10,000/month",
+    category: "Whole Life Plans",
+    name: "LIC Jeevan Umang",
+    tagline: "100 Years Cover with 8% Survival Benefit",
+    description: "An endowment-cum-whole life plan providing an annual survival benefit of 8% of the basic sum assured from the end of the premium paying term till age 99.",
+    eligibility: "Anyone looking for a combination of income and family protection.",
+    minAge: "90 Days",
+    maxAge: "55 Years",
+    policyTerm: "100 - Age at entry",
+    premiumPayingTerm: "15, 20, 25, or 30 Years",
+    deathBenefit: "Sum Assured on Death + Vested Simple Reversionary Bonuses.",
+    maturityBenefit: "Basic Sum Assured + Vested Simple Reversionary Bonuses + Final Additional Bonus (paid at age 100).",
+    taxBenefit: "Under Section 80C & Section 10(10D).",
+    loanFacility: "Available after 2 years of full premium payment.",
+    riders: ["Accident Benefit", "Term Assurance", "Critical Illness"],
+    idealFor: "Legacy planning and ensuring regular post-retirement income.",
+    highlights: ["8% Annual Survival Benefit", "Life Cover up to 100 Years", "Bonus Additions"]
   },
   {
     id: "3",
-    category: "Child Plans",
-    name: "LIC Jeevan Tarun",
-    tagline: "Secure your child's future",
-    description: "A participating, non-linked, limited premium paying plan designed to meet the educational and other needs of growing children.",
-    whoShouldBuy: "Parents wanting to build a fund for their child's higher education and career.",
-    benefits: ["Survival benefits at key milestones", "Waiver of premium on death", "Bonus additions", "Flexible premium payment term"],
-    minAge: 0,
-    maxAge: 12,
-    premiumRange: "₹3,000 – ₹15,000/month",
+    category: "Endowment Plans",
+    name: "LIC Jeevan Labh",
+    tagline: "High Returns, Limited Premium Payment",
+    description: "A limited premium paying, non-linked, with-profits endowment plan offering excellent returns and financial support for the family.",
+    eligibility: "Individuals seeking a lump sum amount for future financial goals like marriage or education.",
+    minAge: "8 Years",
+    maxAge: "59 Years",
+    policyTerm: "16, 21, or 25 Years",
+    premiumPayingTerm: "10, 15, or 16 Years",
+    deathBenefit: "Sum Assured on Death + Vested Simple Reversionary Bonuses.",
+    maturityBenefit: "Basic Sum Assured + Vested Bonuses + Final Additional Bonus.",
+    taxBenefit: "Exempt under Section 10(10D) and deductions under 80C.",
+    loanFacility: "Available after 2 years of premium payment.",
+    riders: ["Accidental Death Benefit", "Term Assurance", "Premium Waiver Benefit"],
+    idealFor: "Mid-to-long term wealth accumulation and goal planning.",
+    highlights: ["Pay Premium for Lesser Years", "High Bonus Rates", "Excellent Liquidity via Loan"]
   },
   {
     id: "4",
-    category: "Pension / Retirement",
-    name: "LIC Jeevan Shanti",
-    tagline: "Guaranteed pension for life",
-    description: "A non-participating, individual immediate/deferred annuity plan providing a guaranteed income throughout life after retirement.",
-    whoShouldBuy: "Individuals planning for a worry-free retirement with guaranteed pension.",
-    benefits: ["Guaranteed lifelong pension", "Multiple annuity options", "Return of purchase price option", "Joint life option available"],
-    minAge: 30,
-    maxAge: 79,
-    premiumRange: "₹1,50,000 lump sum onwards",
+    category: "Whole Life Plans",
+    name: "LIC Jeevan Anand",
+    tagline: "Zindagi Ke Saath Bhi, Zindagi Ke Baad Bhi",
+    description: "One of the most popular plans, offering a mix of endowment and whole life policies. Provides a maturity amount and continues life cover till death.",
+    eligibility: "Anyone wanting a solid maturity sum alongside permanent life insurance.",
+    minAge: "18 Years",
+    maxAge: "50 Years",
+    policyTerm: "15 to 35 Years",
+    premiumPayingTerm: "Equal to Policy Term",
+    deathBenefit: "Before Maturity: 125% of Sum Assured + Bonuses. After Maturity: Basic Sum Assured.",
+    maturityBenefit: "Basic Sum Assured + Vested Bonuses + Final Additional Bonus.",
+    taxBenefit: "Eligible for 80C and 10(10D) benefits.",
+    loanFacility: "Available after 2 years.",
+    riders: ["Accidental Death Benefit", "Critical Illness Rider"],
+    idealFor: "Comprehensive financial security and permanent life cover.",
+    highlights: ["Twin Benefit of Endowment & Whole Life", "Moderate Premiums", "Lifelong Risk Cover"]
   },
   {
     id: "5",
-    category: "Money Back Plans",
-    name: "LIC New Money Back 25",
-    tagline: "Regular income + life cover",
-    description: "A participating non-linked plan which provides periodic survival benefits during the policy term and a lump sum at maturity.",
-    whoShouldBuy: "People who want periodic returns along with life cover throughout the policy term.",
-    benefits: ["Money back at regular intervals", "Maturity bonus", "Death benefit", "Loan facility"],
-    minAge: 13,
-    maxAge: 45,
-    premiumRange: "₹3,000 – ₹12,000/month",
+    category: "Child/Family Protection",
+    name: "LIC Jeevan Lakshya",
+    tagline: "Ensure Your Family's Goals Are Met",
+    description: "A unique participating endowment plan that provides Annual Income Benefit to the family if the policyholder passes away, plus a lump sum on maturity.",
+    eligibility: "Parents wanting to secure their children's education or marriage funds.",
+    minAge: "18 Years",
+    maxAge: "50 Years",
+    policyTerm: "13 to 25 Years",
+    premiumPayingTerm: "Policy Term minus 3 Years",
+    deathBenefit: "10% of Basic Sum Assured paid annually till maturity + 110% of Basic Sum Assured + Bonuses paid on maturity date.",
+    maturityBenefit: "Basic Sum Assured + Vested Bonuses + Final Additional Bonus.",
+    taxBenefit: "Tax free maturity and death claims under Sec 10(10D).",
+    loanFacility: "Available after 2 years.",
+    riders: ["Term Assurance", "Accidental Death Benefit"],
+    idealFor: "Kanyadaan, Child Education, and absolute family protection.",
+    highlights: ["Income Benefit to Family on Demise", "Premium Waiver in case of Death", "Guaranteed Goal Achievement"]
   },
   {
     id: "6",
-    category: "ULIP Plans",
-    name: "LIC SIIP",
-    tagline: "Insurance + market-linked returns",
-    description: "A unit linked, non-participating, individual life insurance plan which offers life cover along with market-linked returns.",
-    whoShouldBuy: "Investors who want insurance with potential for higher market-linked returns.",
-    benefits: ["Market-linked growth potential", "Life cover included", "Systematic investment", "Multiple fund options"],
-    minAge: 18,
-    maxAge: 55,
-    premiumRange: "₹4,000 – ₹20,000/month",
-  },
+    category: "Guaranteed Returns",
+    name: "LIC Nava Jeevan Shree",
+    tagline: "Premium Savings with Assured Security",
+    description: "A specialized premium plan focused on offering assured returns, heavy life coverage, and significant bonuses for high net worth individuals.",
+    eligibility: "HNIs and individuals looking for safe, high-value investments.",
+    minAge: "18 Years",
+    maxAge: "60 Years",
+    policyTerm: "10 to 25 Years",
+    premiumPayingTerm: "Limited Premium Paying Terms Available",
+    deathBenefit: "Sum Assured on Death + Accrued Guaranteed Additions & Bonuses.",
+    maturityBenefit: "Sum Assured on Maturity + Guaranteed Additions + Loyalty Additions.",
+    taxBenefit: "Full benefits under Section 80C and 10(10D).",
+    loanFacility: "Available after 2 years.",
+    riders: ["Critical Illness", "Accidental Death & Disability"],
+    idealFor: "Wealth preservation, heavy tax savings, and estate planning.",
+    highlights: ["Guaranteed Additions", "Suitable for HNIs", "Excellent Collateral Value for Loans"]
+  }
 ];

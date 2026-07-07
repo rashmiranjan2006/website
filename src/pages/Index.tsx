@@ -4,6 +4,8 @@ import { Shield, Award, Clock, Users, Calculator, Phone, MessageCircle, Star, Ch
 import heroAgent from "@/assets/hero-agent-new.jpg";
 import { plans } from "@/data/plans";
 import { testimonials } from "@/data/testimonials";
+import SEO from "@/components/SEO";
+import FAQ from "@/components/FAQ";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -23,6 +25,26 @@ const calculators = [
 export default function HomePage() {
   return (
     <>
+      <SEO 
+        title="SRIKANTA | LIC Life Insurance & Home Loan Consultant | Berhampur"
+        description="SRIKANTA KUMAR SAHU is a trusted LIC Life Insurance Consultant, LIC HFL Home Loan Advisor, and Wealth Management expert with over 26 years of experience serving families across Odisha."
+        url="https://yourwebsite.com/"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "InsuranceAgency",
+          "name": "SRIKANTA KUMAR SAHU",
+          "image": "https://yourwebsite.com/logo.jpg",
+          "@id": "https://yourwebsite.com/",
+          "url": "https://yourwebsite.com/",
+          "telephone": "+919776770674",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Berhampur",
+            "addressRegion": "Odisha",
+            "addressCountry": "IN"
+          }
+        }}
+      />
       {/* Hero */}
       <section className="relative navy-gradient text-primary-foreground overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 to-primary/70" />
@@ -30,30 +52,28 @@ export default function HomePage() {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <motion.div initial="hidden" animate="visible" className="space-y-6">
               <motion.div variants={fadeUp} custom={0} className="flex items-center gap-2 text-gold text-sm font-semibold">
-                <Shield className="w-4 h-4" /> LIC Certified Agent
+                <Shield className="w-4 h-4" /> Trusted LIC Life Insurance Consultant
               </motion.div>
               <motion.h1 variants={fadeUp} custom={1} className="text-3xl md:text-5xl lg:text-6xl font-display font-bold leading-tight">
-                Secure Your Family's <span className="text-gold">Future</span> Today
+                Secure Your Family's <span className="text-gold">Future</span> with Trusted Financial Planning
               </motion.h1>
               <motion.p variants={fadeUp} custom={2} className="text-lg opacity-90 max-w-lg">
-                15+ years of trusted service helping families choose the right LIC insurance plans. Get expert guidance for life insurance, child plans, and retirement.
+                Helping Individuals and Families Build Financial Security through LIC Plans, Health Insurance, Retirement Planning, Child Education Planning, Wealth Management, and Long-Term Financial Solutions for over 26 Years.
               </motion.p>
               <motion.div variants={fadeUp} custom={3} className="flex flex-wrap gap-3">
-                <a href="tel:+919776770674" className="btn-gold flex items-center gap-2">
-                  <Phone className="w-4 h-4" /> Call Now
-                </a>
-                <a href="https://wa.me/919776770674" className="btn-whatsapp flex items-center gap-2" target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="w-4 h-4" /> WhatsApp
-                </a>
-                <Link to="/contact" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
-                  Get Quote
+                <Link to="/contact" className="btn-gold flex items-center gap-2">
+                  Get Free Financial Consultation
+                </Link>
+                <Link to="/plans" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
+                  Explore Insurance Solutions
                 </Link>
               </motion.div>
-              <motion.div variants={fadeUp} custom={4} className="flex gap-6 pt-2">
+              <motion.div variants={fadeUp} custom={4} className="flex flex-wrap gap-6 pt-2">
                 {[
-                  { icon: Award, text: "MDRT Qualifier" },
-                  { icon: Clock, text: "15+ Years" },
-                  { icon: Users, text: "5000+ Clients" },
+                  { icon: Clock, text: "26+ Years of Experience" },
+                  { icon: Users, text: "1500+ Happy Families Served" },
+                  { icon: Shield, text: "Trusted LIC Consultant" },
+                  { icon: Heart, text: "Personalized Financial Planning" },
                 ].map((b) => (
                   <div key={b.text} className="flex items-center gap-2 text-sm opacity-80">
                     <b.icon className="w-4 h-4 text-gold" />
@@ -166,7 +186,6 @@ export default function HomePage() {
                 <p className="text-sm text-muted-foreground leading-relaxed">"{t.text}"</p>
                 <div className="mt-4 pt-4 border-t border-border">
                   <p className="font-semibold text-foreground text-sm">{t.name}</p>
-                  <p className="text-xs text-muted-foreground">{t.location} • {t.plan}</p>
                 </div>
               </motion.div>
             ))}
@@ -179,13 +198,16 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <FAQ />
+
       {/* CTA */}
       <section className="navy-gradient text-primary-foreground section-padding">
         <div className="container-narrow text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold">Ready to Secure Your Future?</h2>
           <p className="mt-3 opacity-90 max-w-lg mx-auto">Get a free consultation and find the perfect insurance plan for your family's needs.</p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">
-            <Link to="/contact" className="btn-gold">Get Free Consultation</Link>
+            <Link to="/contact" className="btn-gold">Get Free Financial Consultation</Link>
             <a href="tel:+919776770674" className="border border-primary-foreground/30 text-primary-foreground font-semibold px-6 py-3 rounded-lg hover:bg-primary-foreground/10 transition-colors">
               Call: +91 97767 70674
             </a>

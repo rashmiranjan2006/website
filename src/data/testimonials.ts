@@ -1,51 +1,33 @@
 export interface Testimonial {
   id: string;
   name: string;
-  location: string;
   rating: number;
   text: string;
-  plan: string;
 }
 
 export const testimonials: Testimonial[] = [
   {
     id: "1",
-    name: "Rajesh Kumar",
-    location: "Mumbai",
+    name: "Rashmi Ranjan Sahu",
     rating: 5,
-    text: "Excellent service! He helped me choose the perfect plan for my family. Very patient and explained everything in simple language. Highly recommended!",
-    plan: "LIC Jeevan Anand",
+    text: "I received excellent guidance while choosing the right insurance and financial planning solutions. The entire process was transparent, professional, and highly satisfying.",
   },
   {
     id: "2",
-    name: "Priya Sharma",
-    location: "Pune",
+    name: "Ranjita Sahu",
     rating: 5,
-    text: "I was confused about child plans. He not only explained but also helped me plan my daughter's education fund. The best LIC agent I've ever met!",
-    plan: "LIC Jeevan Tarun",
+    text: "Very supportive and knowledgeable consultant. Every policy was explained clearly, and I feel much more financially secure today.",
   },
   {
     id: "3",
-    name: "Suresh Patel",
-    location: "Ahmedabad",
-    rating: 4,
-    text: "Very professional and knowledgeable. Helped me with my retirement planning. The claim process was also smooth when needed. Thank you!",
-    plan: "LIC Jeevan Shanti",
+    name: "Aswini Kumar Sahu",
+    rating: 5,
+    text: "Professional service with genuine advice. Claim support and policy management have always been smooth and hassle-free.",
   },
   {
     id: "4",
-    name: "Anita Desai",
-    location: "Delhi",
+    name: "Purna Brahma Sahu",
     rating: 5,
-    text: "Been a client for 10 years now. All my family's policies are through him. Trustworthy, responsive, and always available when needed.",
-    plan: "LIC Tech Term",
-  },
-  {
-    id: "5",
-    name: "Mohammed Ali",
-    location: "Bangalore",
-    rating: 5,
-    text: "Prompt service and genuine advice. He suggested the right plan based on my income and needs, not just for commission. Rare to find such agents!",
-    plan: "LIC New Money Back 25",
+    text: "Excellent financial planning guidance with years of experience. I highly recommend the services for anyone looking to secure their family's future.",
   },
 ];

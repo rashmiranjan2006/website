@@ -2,9 +2,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Send } from "lucide-react";
 import { toast } from "sonner";
+import SEO from "@/components/SEO";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function ContactPage() {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", service: "Life Insurance", message: "" });
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -13,17 +15,38 @@ export default function ContactPage() {
       toast.error("Please fill in your name and phone number.");
       return;
     }
+    
     setLoading(true);
-    // Simulate submission
+    const text = `Hello Srikanta Sir,\n\nI would like to inquire about your services.\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n*Email:* ${form.email || "N/A"}\n*Interested Service:* ${form.service}\n*Message:* ${form.message || "N/A"}`;
+    const encodedUrl = `https://wa.me/919776770674?text=${encodeURIComponent(text)}`;
+    
     setTimeout(() => {
       setLoading(false);
-      toast.success("Thank you! Your enquiry has been submitted. We'll contact you shortly.");
-      setForm({ name: "", phone: "", email: "", message: "" });
-    }, 1000);
+      window.open(encodedUrl, "_blank");
+      toast.success("Redirecting to WhatsApp...");
+      setForm({ name: "", phone: "", email: "", service: "Life Insurance", message: "" });
+    }, 500);
   };
 
   return (
     <>
+      <SEO 
+        title="Contact SRIKANTA | LIC Consultant in Berhampur"
+        description="Get in touch with SRIKANTA KUMAR SAHU for a free consultation on LIC Life Insurance, Health Insurance, and Home Loans in Berhampur, Odisha."
+        url="https://yourwebsite.com/contact"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "mainEntity": {
+            "@type": "ContactPoint",
+            "telephone": "+91-9776770674",
+            "contactType": "Customer Service",
+            "areaServed": "IN",
+            "availableLanguage": ["en", "hi", "or"]
+          }
+        }}
+      />
+      <Breadcrumbs />
       <section className="navy-gradient text-primary-foreground section-padding">
         <div className="container-narrow text-center">
           <h1 className="font-display text-3xl md:text-5xl font-bold">Contact <span className="text-gold">Us</span></h1>
@@ -43,8 +66,8 @@ export default function ContactPage() {
                 {[
                   { icon: Phone, label: "Phone", value: "+91 97767 70674", href: "tel:+919776770674" },
                   { icon: MessageCircle, label: "WhatsApp", value: "Chat Now", href: "https://wa.me/919776770674" },
-                  { icon: Mail, label: "Email", value: "agent@licadvisor.com", href: "mailto:agent@licadvisor.com" },
-                  { icon: MapPin, label: "Office", value: "123, Main Street, Mumbai 400001" },
+                  { icon: Mail, label: "Email", value: "srikantabamlic@gmail.com", href: "mailto:srikantabamlic@gmail.com" },
+                  { icon: MapPin, label: "Office", value: "Berhampur, Ganjam, Odisha" },
                   { icon: Clock, label: "Hours", value: "Mon\u2013Sat: 9AM \u2013 8PM" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-3">
@@ -63,17 +86,17 @@ export default function ContactPage() {
                     </div>
                   </div>
                 ))}
-                <div className="rounded-xl overflow-hidden border border-border shadow-sm flex items-center justify-center bg-gray-50 py-8">
-                  <a
-                    href="https://maps.app.goo.gl/bjpYv7pWn7hyiWNd6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold px-6 py-3 rounded-lg font-semibold text-primary-foreground bg-gold hover:bg-yellow-400 transition-colors shadow"
-                  >
-                    View on Google Maps
-                  </a>
+                <div className="rounded-2xl overflow-hidden border border-border shadow-lg bg-gray-50 h-[300px] w-full mt-8 relative">
+                  <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120539.11717235282!2d84.72911963901614!3d19.31496180376759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3d5a9ea2c9c735%3A0x7d6a5e1bb3b37a1c!2sBrahmapur%2C%20Odisha!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    className="absolute inset-0 w-full h-full border-0" 
+                    allowFullScreen 
+                    loading="lazy" 
+                    referrerPolicy="no-referrer-when-downgrade"
+                  ></iframe>
                 </div>
               </div>
+            </div>
 
             {/* Contact Form */}
             <motion.div
@@ -116,10 +139,27 @@ export default function ContactPage() {
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
                     placeholder="your@email.com"
                     maxLength={255}
                   />
+                </div>
+
+                <div>
+                  <label className="text-sm font-medium text-foreground block mb-1">Interested Service</label>
+                  <select
+                    value={form.service}
+                    onChange={(e) => setForm({ ...form, service: e.target.value })}
+                    className="w-full rounded-lg border border-input bg-background px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 transition-shadow"
+                  >
+                    <option>Life Insurance</option>
+                    <option>Health Insurance</option>
+                    <option>LIC HFL Home Loan</option>
+                    <option>Child Education Plan</option>
+                    <option>Retirement Planning</option>
+                    <option>Wealth Management</option>
+                    <option>Other Services</option>
+                  </select>
                 </div>
 
                 <div>
@@ -145,7 +185,6 @@ export default function ContactPage() {
                 <p className="text-xs text-muted-foreground text-center">We respect your privacy. Your information will never be shared.</p>
               </form>
             </motion.div>
-          </div>
           </div>
         </div>
       </section>

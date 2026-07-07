@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Calculators", path: "/calculators" },
   { label: "Services", path: "/services" },
   { label: "Testimonials", path: "/testimonials" },
-  { label: "Blog", path: "/blog" },
+  { label: "Resources", path: "/blog" },
   { label: "Contact", path: "/contact" },
 ];
 
@@ -23,7 +23,7 @@ export default function Header() {
       {/* Top bar */}
       <div className="bg-primary text-primary-foreground text-xs md:text-sm">
         <div className="container-narrow flex items-center justify-between px-4 py-1.5">
-          <span className="hidden sm:inline">SRIKANTA | 15+ Years Experience</span>
+          <span className="hidden sm:inline">SRIKANTA KUMAR SAHU | 26+ Years Experience</span>
           <div className="flex items-center gap-4">
             <a href="tel:+919776770674" className="flex items-center gap-1 hover:text-gold transition-colors">
               <Phone className="w-3 h-3" /> +91 97767 70674
@@ -66,7 +66,7 @@ export default function Header() {
         </ul>
 
         <Link to="/contact" className="hidden lg:inline-flex btn-gold text-sm py-2">
-          Get Free Quote
+          Get in Touch
         </Link>
 
         {/* Mobile toggle */}
@@ -106,7 +106,7 @@ export default function Header() {
               ))}
               <li>
                 <Link to="/contact" onClick={() => setOpen(false)} className="block btn-gold text-center mt-2">
-                  Get Free Quote
+                  Get in Touch
                 </Link>
               </li>
             </ul>

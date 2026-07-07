@@ -8,11 +8,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="font-display text-xl font-bold mb-3">LIC Agent</h3>
+            <h3 className="font-display text-xl font-bold mb-3">SRIKANTA KUMAR SAHU</h3>
             <p className="text-sm opacity-80 leading-relaxed">
-              Your trusted LIC insurance advisor with 15+ years of experience helping families secure their future.
+              Your trusted LIC Life Insurance Consultant and Wealth Management Advisor with over 26 years of experience helping families secure their future.
             </p>
-            <p className="text-sm opacity-60 mt-3">Agent Code: XXXXXX</p>
           </div>
 
           {/* Quick Links */}
@@ -61,20 +60,18 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <a href="mailto:agent@licadvisor.com" className="hover:text-gold transition-colors">agent@licadvisor.com</a>
+                <a href="mailto:srikantabamlic@gmail.com" className="hover:text-gold transition-colors">srikantabamlic@gmail.com</a>
               </li>
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <a href="https://maps.app.goo.gl/bjpYv7pWn7hyiWNd6" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">
-                  View Location on Google Maps
-                </a>
+                <span>Berhampur, Ganjam, Odisha</span>
               </li>
             </ul>
           </div>
         </div>
 
         <div className="border-t border-primary-foreground/20 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-60">
-          <p>&copy; {new Date().getFullYear()} LIC Agent. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} SRIKANTA KUMAR SAHU. All rights reserved.</p>
           <div className="flex gap-4">
             <Link to="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
             <Link to="/disclaimer" className="hover:text-gold transition-colors">Disclaimer</Link>
