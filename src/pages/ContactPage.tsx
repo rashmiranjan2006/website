@@ -15,11 +15,11 @@ export default function ContactPage() {
       toast.error("Please fill in your name and phone number.");
       return;
     }
-    
+
     setLoading(true);
     const text = `Hello Srikanta Sir,\n\nI would like to inquire about your services.\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n*Email:* ${form.email || "N/A"}\n*Interested Service:* ${form.service}\n*Message:* ${form.message || "N/A"}`;
     const encodedUrl = `https://wa.me/919776770674?text=${encodeURIComponent(text)}`;
-    
+
     setTimeout(() => {
       setLoading(false);
       window.open(encodedUrl, "_blank");
@@ -30,10 +30,10 @@ export default function ContactPage() {
 
   return (
     <>
-      <SEO 
+      <SEO
         title="Contact SRIKANTA | LIC Consultant in Berhampur"
         description="Get in touch with SRIKANTA KUMAR SAHU for a free consultation on LIC Life Insurance, Health Insurance, and Home Loans in Berhampur, Odisha."
-        url="https://yourwebsite.com/contact"
+        url="https://srikantalic.in/contact"
         schema={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
@@ -87,11 +87,11 @@ export default function ContactPage() {
                   </div>
                 ))}
                 <div className="rounded-2xl overflow-hidden border border-border shadow-lg bg-gray-50 h-[300px] w-full mt-8 relative">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120539.11717235282!2d84.72911963901614!3d19.31496180376759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3d5a9ea2c9c735%3A0x7d6a5e1bb3b37a1c!2sBrahmapur%2C%20Odisha!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                    className="absolute inset-0 w-full h-full border-0" 
-                    allowFullScreen 
-                    loading="lazy" 
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120539.11717235282!2d84.72911963901614!3d19.31496180376759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3d5a9ea2c9c735%3A0x7d6a5e1bb3b37a1c!2sBrahmapur%2C%20Odisha!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                    className="absolute inset-0 w-full h-full border-0"
+                    allowFullScreen
+                    loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   ></iframe>
                 </div>

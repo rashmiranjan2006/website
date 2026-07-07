@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { 
-  Shield, HeartPulse, Stethoscope, Landmark, PiggyBank, Users, 
-  GraduationCap, HeartHandshake, Briefcase, Building2, UserPlus, 
-  Handshake, Key, Home, Settings, FileCheck, CreditCard, 
-  Banknote, Edit3, MapPin, RefreshCw, BadgeIndianRupee, CheckCircle2 
+import {
+  Shield, HeartPulse, Stethoscope, Landmark, PiggyBank, Users,
+  GraduationCap, HeartHandshake, Briefcase, Building2, UserPlus,
+  Handshake, Key, Home, Settings, FileCheck, CreditCard,
+  Banknote, Edit3, MapPin, RefreshCw, BadgeIndianRupee, CheckCircle2
 } from "lucide-react";
 
 const fadeUp = {
@@ -43,10 +43,10 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <SEO 
+      <SEO
         title="Services | LIC Life Insurance & Wealth Management | Berhampur"
         description="Explore 24+ professional financial services including LIC Policies, Health Insurance, Wealth Management, and LIC HFL Home Loans by SRIKANTA KUMAR SAHU."
-        url="https://yourwebsite.com/services"
+        url="https://srikantalic.in/services"
         schema={{
           "@context": "https://schema.org",
           "@type": "WebPage",
@@ -55,7 +55,7 @@ export default function ServicesPage() {
           "provider": {
             "@type": "ProfessionalService",
             "name": "SRIKANTA KUMAR SAHU",
-            "image": "https://yourwebsite.com/srikanta.jpg"
+            "image": "https://srikantalic.in/srikanta.jpg"
           }
         }}
       />

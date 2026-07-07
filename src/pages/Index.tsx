@@ -25,17 +25,17 @@ const calculators = [
 export default function HomePage() {
   return (
     <>
-      <SEO 
+      <SEO
         title="SRIKANTA | LIC Life Insurance & Home Loan Consultant | Berhampur"
         description="SRIKANTA KUMAR SAHU is a trusted LIC Life Insurance Consultant, LIC HFL Home Loan Advisor, and Wealth Management expert with over 26 years of experience serving families across Odisha."
-        url="https://yourwebsite.com/"
+        url="https://srikantalic.in/"
         schema={{
           "@context": "https://schema.org",
           "@type": "InsuranceAgency",
           "name": "SRIKANTA KUMAR SAHU",
-          "image": "https://yourwebsite.com/logo.jpg",
-          "@id": "https://yourwebsite.com/",
-          "url": "https://yourwebsite.com/",
+          "image": "https://srikantalic.in/logo.jpg",
+          "@id": "https://srikantalic.in/",
+          "url": "https://srikantalic.in/",
           "telephone": "+919776770674",
           "address": {
             "@type": "PostalAddress",

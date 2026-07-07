@@ -19,10 +19,10 @@ const stats = [
 export default function AboutPage() {
   return (
     <>
-      <SEO 
+      <SEO
         title="About SRIKANTA | LIC Consultant & Wealth Advisor | Berhampur"
         description="Learn about SRIKANTA KUMAR SAHU, a trusted LIC Life Insurance Consultant and Wealth Management Advisor with 26+ years of experience serving 1500+ families."
-        url="https://yourwebsite.com/about"
+        url="https://srikantalic.in/about"
         schema={{
           "@context": "https://schema.org",
           "@type": "ProfilePage",
@@ -34,8 +34,8 @@ export default function AboutPage() {
               "@type": "Organization",
               "name": "Life Insurance Corporation of India"
             },
-            "url": "https://yourwebsite.com/about",
-            "image": "https://yourwebsite.com/srikanta.jpg",
+            "url": "https://srikantalic.in/about",
+            "image": "https://srikantalic.in/srikanta.jpg",
             "description": "Dedicated Life Insurance Consultant and Wealth Management Advisor with over 26 years of professional experience."
           }
         }}
@@ -107,11 +107,11 @@ export default function AboutPage() {
               </p>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
                 {[
-                  "Home Purchase Loans", "Home Construction Loans", 
-                  "Home Extension Loans", "Home Renovation Loans", 
-                  "Balance Transfer", "Plot Purchase Loan", 
-                  "Loan Against Property", "Home Loan Guidance", 
-                  "Documentation Assistance", "Loan Eligibility Support", 
+                  "Home Purchase Loans", "Home Construction Loans",
+                  "Home Extension Loans", "Home Renovation Loans",
+                  "Balance Transfer", "Plot Purchase Loan",
+                  "Loan Against Property", "Home Loan Guidance",
+                  "Documentation Assistance", "Loan Eligibility Support",
                   "EMI Guidance"
                 ].map((item, i) => (
                   <li key={i} className="flex items-center gap-2 text-sm text-foreground font-medium">
